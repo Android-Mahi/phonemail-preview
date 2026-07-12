@@ -349,7 +349,8 @@
       align-items:center;
       justify-content:center;
       font-weight:700;
-      font-size:14px;
+      font-size:12.5px;
+      letter-spacing:.02em;
     }
 
     .message-body{
@@ -360,6 +361,13 @@
     .message-name{
       margin:0;
       font-size:14.5px;
+      font-weight:700;
+      color:var(--ink);
+    }
+
+    .message-subject{
+      margin:2px 0 0;
+      font-size:13.5px;
       font-weight:700;
       color:var(--ink);
     }
@@ -400,6 +408,17 @@
       display:flex;
       align-items:center;
       justify-content:center;
+    }
+
+    .message-star{
+      background:transparent;
+      border:0;
+      padding:0;
+      color:var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
     }
 
     .fab{
@@ -1073,59 +1092,125 @@
                   </div>
 
                   <div class="message-row">
-                    <div class="message-avatar" aria-hidden="true">P</div>
+                    <div class="message-avatar" aria-hidden="true">HD</div>
                     <div class="message-body">
-                      <p class="message-name">Product Team</p>
-                      <p class="message-preview">Share the latest roadmap updates for review.</p>
+                      <p class="message-name">HDFC Bank</p>
+                      <p class="message-subject">Your Monthly Account Statement</p>
+                      <p class="message-preview">Please find attached your monthly account statement for July 2025.</p>
                     </div>
                     <div class="message-meta">
                       <span class="message-time">09:00 AM</span>
-                      <span class="message-badge">3</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="message-badge">2</span>
                     </div>
                   </div>
 
                   <div class="message-row">
-                    <div class="message-avatar" aria-hidden="true">D</div>
+                    <div class="message-avatar" aria-hidden="true">LI</div>
                     <div class="message-body">
-                      <p class="message-name">Design Team</p>
-                      <p class="message-preview">New UI mockups are ready for your feedback.</p>
+                      <p class="message-name">LIC India</p>
+                      <p class="message-subject">Policy Premium Receipt</p>
+                      <p class="message-preview">Please find attached the premium receipt for your LIC policy.</p>
                     </div>
                     <div class="message-meta">
                       <span class="message-time">09:40 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
                       <span class="message-badge">4</span>
                     </div>
                   </div>
 
                   <div class="message-row">
-                    <div class="message-avatar" aria-hidden="true">S</div>
+                    <div class="message-avatar" aria-hidden="true">PS</div>
                     <div class="message-body">
-                      <p class="message-name">Sales Team</p>
-                      <p class="message-preview">Quarterly targets summary attached for review.</p>
+                      <p class="message-name">Passport Seva</p>
+                      <p class="message-subject">Passport Application Status Update</p>
+                      <p class="message-preview">Please find attached the latest update on your passport application.</p>
                     </div>
                     <div class="message-meta">
                       <span class="message-time">10:00 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="message-badge">5</span>
                     </div>
                   </div>
 
                   <div class="message-row">
-                    <div class="message-avatar" aria-hidden="true">F</div>
+                    <div class="message-avatar" aria-hidden="true">SE</div>
                     <div class="message-body">
-                      <p class="message-name">Finance Team</p>
-                      <p class="message-preview">Forecast report prepared for the board meeting.</p>
+                      <p class="message-name">State Electricity Board</p>
+                      <p class="message-subject">Your Electricity Bill for July 2025</p>
+                      <p class="message-preview">Please find attached your electricity bill for the month of July 2025.</p>
                     </div>
                     <div class="message-meta">
                       <span class="message-time">11:00 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
                     </div>
                   </div>
 
                   <div class="message-row">
-                    <div class="message-avatar" aria-hidden="true">S</div>
+                    <div class="message-avatar" aria-hidden="true">PM</div>
                     <div class="message-body">
-                      <p class="message-name">Support Team</p>
-                      <p class="message-preview">Customer feedback summary for this week.</p>
+                      <p class="message-name">Prime Minister’s Office</p>
+                      <p class="message-subject">Monthly Update – PMO Initiatives</p>
+                      <p class="message-preview">Please find attached the monthly update on key initiatives.</p>
+                    </div>
+                    <div class="message-meta">
+                      <span class="message-time">09:20 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="message-badge">1</span>
+                    </div>
+                  </div>
+
+                  <div class="message-row">
+                    <div class="message-avatar" aria-hidden="true">IT</div>
+                    <div class="message-body">
+                      <p class="message-name">Income Tax Department</p>
+                      <p class="message-subject">e-Filing Acknowledgement</p>
+                      <p class="message-preview">Please find attached your e-filing acknowledgement for AY 2025-26.</p>
                     </div>
                     <div class="message-meta">
                       <span class="message-time">10:40 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="message-row">
+                    <div class="message-avatar" aria-hidden="true">HD</div>
+                    <div class="message-body">
+                      <p class="message-name">HDFC Bank</p>
+                      <p class="message-subject">Loan EMI Receipt</p>
+                      <p class="message-preview">Please find attached your loan EMI receipt for July 2025.</p>
+                    </div>
+                    <div class="message-meta">
+                      <span class="message-time">11:00 AM</span>
+                      <button type="button" class="message-star" aria-label="Mark as favourite">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
                     </div>
                   </div>
                 </div>
