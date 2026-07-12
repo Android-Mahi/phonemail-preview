@@ -244,6 +244,18 @@
       letter-spacing:-.045em;
     }
 
+    .badge{
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:24px;
+      background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+      box-shadow:0 12px 24px rgba(66,133,244,.20);
+    }
+
     .subtitle{
       margin:14px 0 42px;
       color:var(--muted);
@@ -444,8 +456,14 @@
           </section>
 
           <section id="successView" class="success">
+            <div class="badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h2>You’re verified</h2>
             <p class="subtitle">Your Phone Mail inbox is ready.</p>
+            <button class="primary" type="button" id="goToInboxBtn">Go to inbox</button>
           </section>
         </div>
 
