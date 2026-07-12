@@ -446,7 +446,7 @@
 
           <section id="otpView" class="otp">
             <h2>Enter verification code</h2>
-            <p class="subtitle">We sent a code to your mobile number.</p>
+            <p class="subtitle" id="otpSubtitle">We sent a code to your mobile number.</p>
 
             <form id="otpForm" novalidate>
               <label for="otp">Verification code</label>
@@ -470,7 +470,7 @@
               </svg>
             </div>
             <h2>You’re verified</h2>
-            <p class="subtitle">Your Phone Mail inbox is ready.</p>
+            <p class="subtitle" id="successSubtitle">Your Phone Mail inbox is ready.</p>
             <button class="primary" type="button" id="goToInboxBtn">Go to inbox</button>
           </section>
         </div>
@@ -492,6 +492,12 @@
     const otp = document.getElementById("otp");
     const otpError = document.getElementById("otpError");
     const verifyBtn = otpForm.querySelector('button[type="submit"]');
+    const otpSubtitle = document.getElementById("otpSubtitle");
+    const successSubtitle = document.getElementById("successSubtitle");
+
+    function formatPhone(value) {
+      return value.slice(0, 5) + " " + value.slice(5);
+    }
 
     phone.addEventListener("input", () => {
       phone.value = phone.value.replace(/\D/g, "").slice(0, 10);
@@ -506,6 +512,7 @@
         phone.focus();
         return;
       }
+      otpSubtitle.textContent = "We sent a code to " + formatPhone(phone.value) + ".";
       phoneView.style.display = "none";
       otpView.style.display = "block";
     });
@@ -523,6 +530,7 @@
         otp.focus();
         return;
       }
+      successSubtitle.textContent = "Your Phone Mail inbox for " + formatPhone(phone.value) + " is ready.";
       otpView.style.display = "none";
       successView.style.display = "flex";
     });
