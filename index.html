@@ -427,7 +427,20 @@
           <section id="otpView" class="otp">
             <h2>Enter verification code</h2>
             <p class="subtitle">We sent a code to your mobile number.</p>
-            <button class="primary" type="button" id="verifyBtn">Verify and open inbox</button>
+
+            <form id="otpForm" novalidate>
+              <label for="otp">Verification code</label>
+              <div class="input-wrap">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                  placeholder="Enter the 6-digit code" maxlength="6" />
+              </div>
+              <p id="otpError" class="error">Enter the 6-digit verification code.</p>
+              <button class="primary" type="submit" id="verifyBtn" disabled>Verify and open inbox</button>
+            </form>
           </section>
 
           <section id="successView" class="success">
@@ -449,6 +462,10 @@
     const otpView = document.getElementById("otpView");
     const successView = document.getElementById("successView");
     const submitBtn = phoneForm.querySelector('button[type="submit"]');
+    const otpForm = document.getElementById("otpForm");
+    const otp = document.getElementById("otp");
+    const otpError = document.getElementById("otpError");
+    const verifyBtn = otpForm.querySelector('button[type="submit"]');
 
     phone.addEventListener("input", () => {
       phone.value = phone.value.replace(/\D/g, "").slice(0, 10);
@@ -467,7 +484,19 @@
       otpView.style.display = "block";
     });
 
-    document.getElementById("verifyBtn").addEventListener("click", () => {
+    otp.addEventListener("input", () => {
+      otp.value = otp.value.replace(/\D/g, "").slice(0, 6);
+      otpError.style.display = "none";
+      verifyBtn.disabled = otp.value.length !== 6;
+    });
+
+    otpForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (otp.value.length !== 6) {
+        otpError.style.display = "block";
+        otp.focus();
+        return;
+      }
       otpView.style.display = "none";
       successView.style.display = "block";
     });
