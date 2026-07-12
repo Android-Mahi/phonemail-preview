@@ -534,6 +534,17 @@
       otpView.style.display = "none";
       successView.style.display = "flex";
     });
+
+    document.getElementById("goToInboxBtn").addEventListener("click", () => {
+      phone.value = "";
+      submitBtn.disabled = true;
+      error.style.display = "none";
+      otp.value = "";
+      verifyBtn.disabled = true;
+      otpError.style.display = "none";
+      successView.style.display = "none";
+      phoneView.style.display = "flex";
+    });
   </script>
 </body>
 </html>
