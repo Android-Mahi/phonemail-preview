@@ -124,15 +124,78 @@
       width:375px;
       height:720px;
       max-width:100%;
+      padding:12px;
       border:10px solid #1F2937;
       border-radius:44px;
-      background:#fff;
+      background:#1F2937;
       box-shadow:var(--shadow);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:var(--muted);
+    }
+
+    .mobile-frame .screen{
+      width:100%;
+      height:100%;
+      border-radius:30px;
+      background:var(--canvas);
+      overflow-y:auto;
+      padding:28px 22px;
+    }
+
+    #mobileSection .card{
+      padding:0;
+      border:0;
+      box-shadow:none;
+      background:transparent;
+      min-height:auto;
+      width:100%;
+    }
+
+    #mobileSection .logo-wrap{
+      margin-left:auto;
+      margin-right:auto;
+      margin-bottom:8px;
+    }
+
+    #mobileSection .logo-lockup img{
+      width:52px;
+      height:52px;
+    }
+
+    #mobileSection .brand-wordmark{
+      font-size:30px;
+    }
+
+    #mobileSection .card h2{
+      font-size:26px;
+    }
+
+    #mobileSection .legal{
+      margin-top:22px;
+    }
+
+    #mobileSection input{
+      height:56px;
+      font-size:16px;
+    }
+
+    #mobileSection .primary{
+      min-height:56px;
+      font-size:15px;
+      margin-top:26px;
+    }
+
+    #mobileSection .subtitle{
+      margin:12px 0 28px;
+      font-size:15px;
+    }
+
+    #mobileSection label{
       font-size:14px;
+    }
+
+    #mobileSection .badge{
+      width:56px;
+      height:56px;
+      margin-bottom:20px;
     }
 
     .back-link{
@@ -356,7 +419,7 @@
       flex-direction:column;
     }
 
-    #phoneView{
+    .phone-view{
       display:flex;
       flex-direction:column;
       flex:1;
@@ -382,7 +445,7 @@
       box-shadow:0 12px 24px rgba(52,168,83,.20);
     }
 
-    #successView{
+    .success{
       flex-direction:column;
       align-items:center;
       text-align:center;
@@ -576,7 +639,7 @@
     <section class="auth-side">
       <div>
         <div class="card">
-          <section id="phoneView">
+          <section id="phoneView" class="phone-view">
             <h2>Welcome to Phone Mail</h2>
             <p class="subtitle">Access your Phone Mail inbox using your mobile number.</p>
 
@@ -649,7 +712,83 @@
       Back
     </button>
     <div class="mobile-frame">
-      <div class="device" aria-hidden="true">Mobile view</div>
+      <div class="device">
+        <div class="screen">
+          <div class="card">
+            <section id="mPhoneView" class="phone-view">
+              <div class="logo-wrap">
+                <div class="logo-lockup" aria-label="Phone Mail">
+                  <img src="assets/phonemail-final-logo.png" alt="" />
+                  <span class="brand-wordmark">Phone <span class="mail">Mail</span></span>
+                </div>
+              </div>
+              <h2>Welcome to Phone Mail</h2>
+              <p class="subtitle">Access your Phone Mail inbox using your mobile number.</p>
+
+              <form id="mPhoneForm" novalidate>
+                <label for="mPhone">Mobile number</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="6.5" y="3" width="11" height="18" rx="2.8" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10 6H14M10.5 18H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <input id="mPhone" type="tel" inputmode="numeric" autocomplete="tel-national"
+                    placeholder="Enter your 10-digit mobile number" maxlength="10" />
+                </div>
+                <p class="hint">We’ll send a one-time verification code.</p>
+                <p id="mError" class="error">Enter a valid 10-digit mobile number.</p>
+                <button class="primary" type="submit" disabled>Continue securely</button>
+              </form>
+
+              <p class="secure">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                Secured with phone-number verification
+              </p>
+            </section>
+
+            <section id="mOtpView" class="otp">
+              <div class="logo-wrap">
+                <div class="logo-lockup" aria-label="Phone Mail">
+                  <img src="assets/phonemail-final-logo.png" alt="" />
+                  <span class="brand-wordmark">Phone <span class="mail">Mail</span></span>
+                </div>
+              </div>
+              <h2>Enter verification code</h2>
+              <p class="subtitle" id="mOtpSubtitle">We sent a code to your mobile number.</p>
+
+              <form id="mOtpForm" novalidate>
+                <label for="mOtp">Verification code</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <input id="mOtp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                    placeholder="Enter the 6-digit code" maxlength="6" />
+                </div>
+                <p id="mOtpError" class="error">Enter the 6-digit verification code.</p>
+                <button class="primary" type="submit" disabled>Verify and open inbox</button>
+              </form>
+            </section>
+
+            <section id="mSuccessView" class="success">
+              <div class="badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h2>You’re verified</h2>
+              <p class="subtitle" id="mSuccessSubtitle">Your Phone Mail inbox is ready.</p>
+              <button class="primary" type="button" id="mGoToInboxBtn">Go to inbox</button>
+            </section>
+          </div>
+
+          <p class="legal">By continuing, you agree to Phone Mail’s Terms and Privacy Policy.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -744,7 +883,74 @@
       chooserView.style.display = "flex";
     });
 
+    const mPhoneForm = document.getElementById("mPhoneForm");
+    const mPhone = document.getElementById("mPhone");
+    const mError = document.getElementById("mError");
+    const mPhoneView = document.getElementById("mPhoneView");
+    const mOtpView = document.getElementById("mOtpView");
+    const mSuccessView = document.getElementById("mSuccessView");
+    const mSubmitBtn = mPhoneForm.querySelector('button[type="submit"]');
+    const mOtpForm = document.getElementById("mOtpForm");
+    const mOtp = document.getElementById("mOtp");
+    const mOtpError = document.getElementById("mOtpError");
+    const mVerifyBtn = mOtpForm.querySelector('button[type="submit"]');
+    const mOtpSubtitle = document.getElementById("mOtpSubtitle");
+    const mSuccessSubtitle = document.getElementById("mSuccessSubtitle");
+
+    function resetMobileFlow() {
+      mPhone.value = "";
+      mSubmitBtn.disabled = true;
+      mError.style.display = "none";
+      mOtp.value = "";
+      mVerifyBtn.disabled = true;
+      mOtpError.style.display = "none";
+      mSuccessView.style.display = "none";
+      mOtpView.style.display = "none";
+      mPhoneView.style.display = "flex";
+    }
+
+    mPhone.addEventListener("input", () => {
+      mPhone.value = mPhone.value.replace(/\D/g, "").slice(0, 10);
+      mError.style.display = "none";
+      mSubmitBtn.disabled = mPhone.value.length !== 10;
+    });
+
+    mPhoneForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (mPhone.value.length !== 10) {
+        mError.style.display = "block";
+        mPhone.focus();
+        return;
+      }
+      mOtpSubtitle.textContent = "We sent a code to " + formatPhone(mPhone.value) + ".";
+      mPhoneView.style.display = "none";
+      mOtpView.style.display = "block";
+    });
+
+    mOtp.addEventListener("input", () => {
+      mOtp.value = mOtp.value.replace(/\D/g, "").slice(0, 6);
+      mOtpError.style.display = "none";
+      mVerifyBtn.disabled = mOtp.value.length !== 6;
+    });
+
+    mOtpForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (mOtp.value.length !== 6) {
+        mOtpError.style.display = "block";
+        mOtp.focus();
+        return;
+      }
+      mSuccessSubtitle.textContent = "Your Phone Mail inbox for " + formatPhone(mPhone.value) + " is ready.";
+      mOtpView.style.display = "none";
+      mSuccessView.style.display = "flex";
+    });
+
+    document.getElementById("mGoToInboxBtn").addEventListener("click", () => {
+      resetMobileFlow();
+    });
+
     document.getElementById("backFromMobile").addEventListener("click", () => {
+      resetMobileFlow();
       mobileSection.style.display = "none";
       chooserView.style.display = "flex";
     });
