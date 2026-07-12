@@ -135,6 +135,33 @@
       font-size:14px;
     }
 
+    .back-link{
+      position:fixed;
+      top:24px;
+      right:24px;
+      z-index:10;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:10px 16px;
+      border:1.5px solid var(--line);
+      border-radius:99px;
+      background:#fff;
+      color:var(--muted);
+      font-family:inherit;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.16s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible{
+      border-color:var(--blue);
+      color:var(--blue);
+      outline:none;
+    }
+
     .brand-side{
       padding:44px 56px 54px;
       display:flex;
@@ -518,6 +545,12 @@
   </section>
 
   <section id="webSection">
+  <button type="button" id="backFromWeb" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Back
+  </button>
   <main class="page">
     <section class="brand-side">
       <div class="logo-wrap">
@@ -609,6 +642,12 @@
   </section>
 
   <section id="mobileSection">
+    <button type="button" id="backFromMobile" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back
+    </button>
     <div class="mobile-frame">
       <div class="device" aria-hidden="true">Mobile view</div>
     </div>
@@ -645,6 +684,18 @@
 
     function formatPhone(value) {
       return value.slice(0, 5) + " " + value.slice(5);
+    }
+
+    function resetPhoneFlow() {
+      phone.value = "";
+      submitBtn.disabled = true;
+      error.style.display = "none";
+      otp.value = "";
+      verifyBtn.disabled = true;
+      otpError.style.display = "none";
+      successView.style.display = "none";
+      otpView.style.display = "none";
+      phoneView.style.display = "flex";
     }
 
     phone.addEventListener("input", () => {
@@ -684,14 +735,18 @@
     });
 
     document.getElementById("goToInboxBtn").addEventListener("click", () => {
-      phone.value = "";
-      submitBtn.disabled = true;
-      error.style.display = "none";
-      otp.value = "";
-      verifyBtn.disabled = true;
-      otpError.style.display = "none";
-      successView.style.display = "none";
-      phoneView.style.display = "flex";
+      resetPhoneFlow();
+    });
+
+    document.getElementById("backFromWeb").addEventListener("click", () => {
+      resetPhoneFlow();
+      webSection.style.display = "none";
+      chooserView.style.display = "flex";
+    });
+
+    document.getElementById("backFromMobile").addEventListener("click", () => {
+      mobileSection.style.display = "none";
+      chooserView.style.display = "flex";
     });
   </script>
 </body>
