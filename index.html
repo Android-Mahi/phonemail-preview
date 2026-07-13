@@ -388,6 +388,7 @@
     #mOtpView{
       position:relative;
       flex-direction:column;
+      flex:1;
     }
 
     #mOtpForm{
@@ -406,13 +407,22 @@
       display:none;
     }
 
+    #mOtpView .logo-wrap{
+      margin-bottom:22px;
+    }
+
+    #mOtpView .logo-lockup img{
+      width:72px;
+      height:72px;
+    }
+
     #mOtpView .otp-back{
       position:absolute;
-      top:0;
-      left:0;
+      top:4px;
+      left:4px;
       background:transparent;
       border:0;
-      padding:6px;
+      padding:8px;
       color:var(--ink);
       display:flex;
       align-items:center;
@@ -1325,7 +1335,7 @@
 
             <section id="mOtpView" class="otp">
               <button type="button" id="backFromOtp" class="otp-back" aria-label="Back">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
@@ -1773,7 +1783,7 @@
         mPhone.focus();
         return;
       }
-      mOtpSubtitle.textContent = "We’ve sent an OTP to +91 " + formatPhone(digits) + ".";
+      mOtpSubtitle.textContent = "We’ve sent an OTP to +91 " + formatPhone(digits);
       mPhoneView.style.display = "none";
       mOtpView.style.display = "flex";
       fillOtpDemo();
