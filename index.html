@@ -138,6 +138,7 @@
       border-radius:30px;
       background:var(--canvas);
       overflow-y:auto;
+      position:relative;
     }
 
     #mobileSection .phone-view,
@@ -206,8 +207,11 @@
 
     .inbox{
       flex-direction:column;
-      height:100%;
-      position:relative;
+      position:absolute;
+      top:0;
+      right:0;
+      bottom:0;
+      left:0;
       overflow:hidden;
     }
 
@@ -1366,6 +1370,11 @@
     const mInboxView = document.getElementById("mInboxView");
     const mInboxScroll = document.getElementById("mInboxScroll");
     const mPullIndicator = document.getElementById("mPullIndicator");
+    const mScreen = document.querySelector(".mobile-frame .screen");
+
+    mScreen.addEventListener("wheel", (event) => {
+      event.preventDefault();
+    }, { passive: false });
 
     function resetMobileFlow() {
       mPhone.value = "";
