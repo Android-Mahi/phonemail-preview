@@ -370,6 +370,115 @@
       box-sizing:content-box;
     }
 
+    #mOtpView{
+      position:relative;
+      flex-direction:column;
+    }
+
+    #mOtpForm{
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+
+    #mOtpView h2{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-weight:800;
+      text-align:center;
+    }
+
+    #mOtpView .logo-lockup .brand-wordmark{
+      display:none;
+    }
+
+    #mOtpView .otp-back{
+      position:absolute;
+      top:0;
+      left:0;
+      background:transparent;
+      border:0;
+      padding:6px;
+      color:var(--ink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    #mobileSection .otp-boxes{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:28px;
+    }
+
+    #mobileSection .otp-box{
+      width:44px;
+      height:52px;
+      padding:0;
+      border:1.5px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+      text-align:center;
+      font-size:22px;
+      font-weight:700;
+      color:var(--blue);
+    }
+
+    #mobileSection .otp-box:focus,
+    #mobileSection .otp-box.active{
+      border-color:var(--blue);
+      box-shadow:0 0 0 4px rgba(66,133,244,.10);
+    }
+
+    #mobileSection .otp-detected{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      margin:14px 0 0;
+      color:var(--blue);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    #mobileSection .resend-line{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      margin:auto 0 16px;
+      font-size:14px;
+    }
+
+    #mobileSection .resend-btn{
+      background:transparent;
+      border:0;
+      padding:0;
+      color:var(--blue);
+      font-family:inherit;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    #mobileSection .resend-btn:disabled{
+      color:var(--muted);
+      cursor:not-allowed;
+    }
+
+    #mobileSection #mResendTimer{
+      color:var(--muted);
+    }
+
+    #mOtpView .primary{
+      background:var(--blue-light);
+      border:1.5px solid var(--blue);
+      color:var(--blue);
+      box-shadow:none;
+      margin-top:24px;
+    }
+
     .inbox{
       flex-direction:column;
       position:absolute;
@@ -1199,27 +1308,45 @@
             </section>
 
             <section id="mOtpView" class="otp">
+              <button type="button" id="backFromOtp" class="otp-back" aria-label="Back">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
               <div class="logo-wrap">
                 <div class="logo-lockup" aria-label="Phone Mail">
                   <img src="assets/phonemail-final-logo.png" alt="" />
                   <span class="brand-wordmark">Phone <span class="mail">Mail</span></span>
                 </div>
               </div>
-              <h2>Enter verification code</h2>
-              <p class="subtitle" id="mOtpSubtitle">We sent a code to your mobile number.</p>
+              <h2>Verifying your number</h2>
+              <p class="subtitle" id="mOtpSubtitle">We’ve sent an OTP to your mobile number.</p>
 
               <form id="mOtpForm" novalidate>
-                <label for="mOtp">Verification code</label>
-                <div class="input-wrap">
-                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M8 10V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10" stroke="currentColor" stroke-width="1.8"/>
-                  </svg>
-                  <input id="mOtp" type="text" inputmode="numeric" autocomplete="one-time-code"
-                    placeholder="Enter the 6-digit code" maxlength="6" />
+                <div class="otp-boxes" role="group" aria-label="Verification code">
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-box" />
                 </div>
+                <input type="hidden" id="mOtp" />
+                <p class="otp-detected">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M8.5 12.2L10.7 14.4L15.5 9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  OTP auto-detected
+                </p>
                 <p id="mOtpError" class="error">Enter the 6-digit verification code.</p>
-                <button class="primary" type="submit" disabled>Verify and open inbox</button>
+
+                <p class="resend-line">
+                  <button type="button" id="mResendOtp" class="resend-btn" disabled>Resend OTP</button>
+                  <span id="mResendTimer">in 00:25</span>
+                </p>
+
+                <button class="primary" type="submit">Verify &amp; Continue</button>
               </form>
             </section>
 
@@ -1522,14 +1649,92 @@
     const mInboxView = document.getElementById("mInboxView");
     const mInboxScroll = document.getElementById("mInboxScroll");
     const mPullIndicator = document.getElementById("mPullIndicator");
+    const mOtpBoxes = Array.from(document.querySelectorAll("#mOtpView .otp-box"));
+    const mResendBtn = document.getElementById("mResendOtp");
+    const mResendTimerText = document.getElementById("mResendTimer");
+    const otpDemoDigits = ["9", "8", "7", "6", "5", "4"];
+    let resendInterval = null;
+
+    function syncMOtpValue() {
+      mOtp.value = mOtpBoxes.map((box) => box.value).join("");
+      mOtpError.style.display = "none";
+      mVerifyBtn.disabled = mOtp.value.replace(/\D/g, "").length !== 6;
+    }
+
+    function stopResendCountdown() {
+      clearInterval(resendInterval);
+      resendInterval = null;
+    }
+
+    function startResendCountdown() {
+      stopResendCountdown();
+      let secondsLeft = 25;
+      mResendBtn.disabled = true;
+      mResendTimerText.textContent = "in 00:" + String(secondsLeft).padStart(2, "0");
+      resendInterval = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          stopResendCountdown();
+          mResendBtn.disabled = false;
+          mResendTimerText.textContent = "";
+          return;
+        }
+        mResendTimerText.textContent = "in 00:" + String(secondsLeft).padStart(2, "0");
+      }, 1000);
+    }
+
+    function fillOtpDemo() {
+      mOtpBoxes.forEach((box, index) => {
+        box.value = otpDemoDigits[index];
+        box.classList.remove("active");
+      });
+      mOtpBoxes[mOtpBoxes.length - 1].classList.add("active");
+      syncMOtpValue();
+    }
+
+    mOtpBoxes.forEach((box, index) => {
+      box.addEventListener("focus", () => {
+        mOtpBoxes.forEach((otherBox) => otherBox.classList.remove("active"));
+      });
+
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(-1);
+        if (box.value && index < mOtpBoxes.length - 1) {
+          mOtpBoxes[index + 1].focus();
+        }
+        syncMOtpValue();
+      });
+
+      box.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !box.value && index > 0) {
+          mOtpBoxes[index - 1].focus();
+        }
+      });
+    });
+
+    mResendBtn.addEventListener("click", () => {
+      if (mResendBtn.disabled) return;
+      mOtpBoxes.forEach((box) => box.value = "");
+      syncMOtpValue();
+      mOtpBoxes[0].focus();
+      startResendCountdown();
+    });
+
+    document.getElementById("backFromOtp").addEventListener("click", () => {
+      stopResendCountdown();
+      mOtpView.style.display = "none";
+      mPhoneView.style.display = "flex";
+    });
 
     function resetMobileFlow() {
       mPhone.value = "98765 43210";
       mSubmitBtn.disabled = false;
       mError.style.display = "none";
+      mOtpBoxes.forEach((box) => box.value = "");
       mOtp.value = "";
       mVerifyBtn.disabled = true;
       mOtpError.style.display = "none";
+      stopResendCountdown();
       mSuccessView.style.display = "none";
       mOtpView.style.display = "none";
       mInboxView.style.display = "none";
@@ -1554,24 +1759,21 @@
         mPhone.focus();
         return;
       }
-      mOtpSubtitle.textContent = "We sent a code to " + formatPhone(digits) + ".";
+      mOtpSubtitle.textContent = "We’ve sent an OTP to +91 " + formatPhone(digits) + ".";
       mPhoneView.style.display = "none";
-      mOtpView.style.display = "block";
-    });
-
-    mOtp.addEventListener("input", () => {
-      mOtp.value = mOtp.value.replace(/\D/g, "").slice(0, 6);
-      mOtpError.style.display = "none";
-      mVerifyBtn.disabled = mOtp.value.length !== 6;
+      mOtpView.style.display = "flex";
+      fillOtpDemo();
+      startResendCountdown();
     });
 
     mOtpForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (mOtp.value.length !== 6) {
+      if (mOtp.value.replace(/\D/g, "").length !== 6) {
         mOtpError.style.display = "block";
-        mOtp.focus();
+        mOtpBoxes[0].focus();
         return;
       }
+      stopResendCountdown();
       mSuccessSubtitle.textContent = "Your Phone Mail inbox for " + formatPhone(mPhone.value) + " is ready.";
       mOtpView.style.display = "none";
       mSuccessView.style.display = "flex";
