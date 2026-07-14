@@ -1868,7 +1868,9 @@
       stopResendCountdown();
       mSuccessSubtitle.textContent = "Your Phone Mail inbox for " + formatPhone(mPhone.value) + " is ready.";
       mOtpView.style.display = "none";
-      mSuccessView.style.display = "flex";
+      // Client asked to skip the "You're verified" screen -- go straight to inbox.
+      // mSuccessView markup/CSS/JS kept intact; swap this line back to re-enable it.
+      mInboxView.style.display = "flex";
     });
 
     document.getElementById("mGoToInboxBtn").addEventListener("click", () => {
